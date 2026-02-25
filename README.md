@@ -373,11 +373,39 @@ The build output will be in the `dist/` directory.
 
 ### Deploy to Hosting
 
-You can deploy the `dist/` folder to any static hosting service:
-- **Vercel**
-- **Netlify**
-- **GitHub Pages**
-- **IPFS**
+The project is configured for deployment to multiple platforms. See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for detailed instructions.
+
+**Quick Deploy Options:**
+
+1. **Vercel** (Recommended - Easiest)
+   ```bash
+   npm i -g vercel
+   vercel --prod
+   ```
+   Or connect your GitHub repo at [vercel.com](https://vercel.com) for automatic deployments.
+
+2. **Netlify**
+   ```bash
+   npm i -g netlify-cli
+   netlify deploy --prod
+   ```
+   Or connect your GitHub repo at [netlify.com](https://netlify.com).
+
+3. **GitHub Pages**
+   - Push to `main` branch
+   - GitHub Actions will automatically deploy (see `.github/workflows/deploy.yml`)
+   - Enable in repository Settings → Pages
+
+4. **Other Platforms**
+   - Cloudflare Pages
+   - AWS S3 + CloudFront
+   - IPFS
+   - Any static hosting service
+
+All deployment configurations are included:
+- `vercel.json` - Vercel configuration
+- `netlify.toml` - Netlify configuration
+- `.github/workflows/deploy.yml` - GitHub Pages automation
 
 ### Environment-Specific Builds
 
