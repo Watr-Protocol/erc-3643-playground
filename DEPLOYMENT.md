@@ -1,6 +1,6 @@
 # Deployment Guide
 
-This guide covers deploying TrustPool to various hosting platforms.
+This guide covers deploying ERC3643_PLAYGROUND to various hosting platforms.
 
 ## Prerequisites
 
@@ -246,4 +246,3 @@ For deployment issues:
 1. Check platform-specific documentation
 2. Review build logs
 3. Test build locally first: `npm run build && npm run preview`
-

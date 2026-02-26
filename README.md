@@ -1,6 +1,6 @@
-# TrustPool
+# ERC3643_PLAYGROUND
 
-A comprehensive ERC-3643 compliant token management platform built on the Monad Testnet. TrustPool enables regulated token transfers through identity verification, claims management, and compliance enforcement.
+A comprehensive ERC-3643 compliant token management platform built on the Monad Testnet. ERC3643_PLAYGROUND enables regulated token transfers through identity verification, claims management, and compliance enforcement.
 
 ## 📋 Table of Contents
 
@@ -20,7 +20,7 @@ A comprehensive ERC-3643 compliant token management platform built on the Monad 
 
 ## 🎯 Overview
 
-TrustPool is a decentralized application (DApp) that implements the ERC-3643 standard for compliant security tokens. It provides a complete framework for:
+ERC3643_PLAYGROUND is a decentralized application (DApp) that implements the ERC-3643 standard for compliant security tokens. It provides a complete framework for:
 
 - **Identity Management**: On-chain identity contracts for users
 - **Claims System**: Verifiable claims from trusted issuers (KYC, AML, etc.)
@@ -29,6 +29,7 @@ TrustPool is a decentralized application (DApp) that implements the ERC-3643 sta
 - **Multi-Role Dashboard**: Separate interfaces for Admins, Issuers, and Users
 
 The platform ensures that only verified entities with valid claims can hold and transfer regulated tokens, making it ideal for:
+
 - Security token offerings (STOs)
 - Supply chain transparency
 - Regulatory compliance
@@ -37,17 +38,20 @@ The platform ensures that only verified entities with valid claims can hold and 
 ## ✨ Features
 
 ### For Administrators
+
 - **Claim Topics Management**: Register and manage claim topics (KYC, AML, etc.)
 - **Trusted Issuers Registry**: Add and authorize trusted issuers
 - **Token Management**: Mint, burn, and manage ERC-3643 tokens
 - **Compliance Configuration**: Set transfer limits and compliance rules
 
 ### For Trusted Issuers
+
 - **Claim Requests Review**: View and process user claim requests
 - **Claim Issuance**: Issue verified claims to users
 - **User Verification**: Review user data before issuing claims
 
 ### For Users
+
 - **Identity Creation**: Deploy personal identity contracts
 - **Identity Registration**: Register identity with the Identity Registry
 - **Claim Requests**: Request claims from trusted issuers
@@ -57,6 +61,7 @@ The platform ensures that only verified entities with valid claims can hold and 
 ## 🛠 Tech Stack
 
 ### Frontend
+
 - **React 18** - UI framework
 - **TypeScript** - Type safety
 - **Vite** - Build tool and dev server
@@ -68,18 +73,20 @@ The platform ensures that only verified entities with valid claims can hold and 
 - **TanStack Query** - Data fetching and caching
 
 ### Blockchain
+
 - **Solidity 0.8.20** - Smart contract language
 - **Monad Testnet** - Blockchain network
 - **OpenZeppelin** - Security-tested contracts
 
 ### Development Tools
+
 - **ESLint** - Code linting
 - **Prettier** - Code formatting
 - **TypeScript** - Static type checking
 
 ## 🏗 Architecture
 
-TrustPool follows a modular architecture with clear separation of concerns:
+ERC3643_PLAYGROUND follows a modular architecture with clear separation of concerns:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -147,19 +154,19 @@ Update these in `src/lib/config.ts`:
 
 ```typescript
 CONTRACT_ADDRESSES = {
-  CLAIM_TOPIC_REGISTRY_ADDRESS: '0x4B5f49efF0e0Fa117E321B88Cd8B035d3F019064',
-  TRUST_ISSUER_REGISTRY_ADDRESS: '0x9d77BCCb09F5753EeAE5C869587Cdc6Ae7434CEE',
-  IDENTITY_ADDRESS: '0x070C331cDa54c0cB38682F8800254f53D8456CeF',
-  IDENTITY_REGISTRY_ADDRESS: '0xB8EaC58c9880aBD89DA91567E8243EEe82f623A8',
-  COMPLIANCE_CONTRACT_ADDRESS: '0x6d3347ab86DFF20616f5E117FB510675868416B1',
-  ERC3643_CONTRACT_ADDRESS: '0xfe8034f175b00a1d1506d5b7a1845a072ed2b972',
+  CLAIM_TOPIC_REGISTRY_ADDRESS: '0x818D3064C6EBC25944E772FF0d8cF3619c55c119',
+  TRUST_ISSUER_REGISTRY_ADDRESS: '0x32eD60F99e32247EB6F96750CD8d9554E4312F1e',
+  IDENTITY_ADDRESS: '0x0896e493139DD787e127689b7865014b7BCF223C',
+  IDENTITY_REGISTRY_ADDRESS: '0xBF2EF820F4f22aA7d8bA65d1DaEDe439E077E640',
+  COMPLIANCE_CONTRACT_ADDRESS: '0xc64eA10309195350bB6843A6B57Fb6aab5CAb0E6',
+  ERC3643_CONTRACT_ADDRESS: '0x5237941729BEd7a4cdeF5Ac42ed7645a80cd633B',
 }
 ```
 
 ## 📁 Project Structure
 
 ```
-TrustPool/
+ERC3643_PLAYGROUND/
 ├── contracts/                    # Smart contracts
 │   ├── ClaimTopicRegistry.sol
 │   ├── Compliance.sol
@@ -219,18 +226,21 @@ TrustPool/
 ### Installation Steps
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
-   cd TrustPool
+   cd ERC3643_PLAYGROUND
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Configure environment variables**
    Create a `.env` file in the root directory (if needed):
+
    ```env
    VITE_RPC_URL=https://testnet-rpc.monad.xyz/
    ```
@@ -239,6 +249,7 @@ TrustPool/
    Edit `src/lib/config.ts` with your deployed contract addresses.
 
 5. **Start development server**
+
    ```bash
    npm run dev
    ```
@@ -287,11 +298,11 @@ export const CLAIM_TOPICS = {
 
 1. **Connect Wallet** with admin address
 2. **Claim Topics Tab**: Add new claim topics (e.g., KYC, AML)
-3. **Trusted Issuers Tab**: 
+3. **Trusted Issuers Tab**:
    - Add trusted issuers
    - Assign claim topics to issuers
    - Authorize issuers in the Identity contract
-4. **Token Manager Tab**: 
+4. **Token Manager Tab**:
    - Mint tokens to addresses
    - Burn tokens
    - View token balance
@@ -300,7 +311,7 @@ export const CLAIM_TOPICS = {
 
 1. **Connect Wallet** with issuer address
 2. **Requests Tab**: View pending claim requests from users
-3. **Issue Claims Tab**: 
+3. **Issue Claims Tab**:
    - Review user data
    - Issue verified claims to users
    - View issued claims
@@ -308,14 +319,14 @@ export const CLAIM_TOPICS = {
 ### For Users
 
 1. **Connect Wallet**
-2. **Create Identity Tab**: 
+2. **Create Identity Tab**:
    - Deploy your identity contract
    - Register identity with country code
-3. **Claim Requests Tab**: 
+3. **Claim Requests Tab**:
    - Request claims from trusted issuers
    - View request status
 4. **My Claims Tab**: View all issued claims
-5. **Transfer Tab**: 
+5. **Transfer Tab**:
    - Transfer tokens to other users
    - View transfer history
 
@@ -343,6 +354,7 @@ npm run lint
 ### Code Style
 
 The project uses:
+
 - **ESLint** for linting
 - **Prettier** for code formatting
 - **TypeScript** for type checking
@@ -378,17 +390,21 @@ The project is configured for deployment to multiple platforms. See **[DEPLOYMEN
 **Quick Deploy Options:**
 
 1. **Vercel** (Recommended - Easiest)
+
    ```bash
    npm i -g vercel
    vercel --prod
    ```
+
    Or connect your GitHub repo at [vercel.com](https://vercel.com) for automatic deployments.
 
 2. **Netlify**
+
    ```bash
    npm i -g netlify-cli
    netlify deploy --prod
    ```
+
    Or connect your GitHub repo at [netlify.com](https://netlify.com).
 
 3. **GitHub Pages**
@@ -403,6 +419,7 @@ The project is configured for deployment to multiple platforms. See **[DEPLOYMEN
    - Any static hosting service
 
 All deployment configurations are included:
+
 - `vercel.json` - Vercel configuration
 - `netlify.toml` - Netlify configuration
 - `.github/workflows/deploy.yml` - GitHub Pages automation
@@ -445,4 +462,5 @@ For issues, questions, or contributions, please open an issue on the repository.
 ---
 
 **Built with ❤️ for compliant tokenization on Monad Testnet**
+
 # ERC3643_Playground

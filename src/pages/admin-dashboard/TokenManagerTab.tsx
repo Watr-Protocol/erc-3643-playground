@@ -24,18 +24,10 @@ import {
   TrendingUp,
   Hash,
   DollarSign,
-  Shield,
 } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
 import { writeContract, readContract } from '@wagmi/core'
 import ERC3643TokenABI from '../../../contracts-abi-files/ERC3643TokenABI.json'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { usePublicClient } from 'wagmi'
 import { CONTRACT_ADDRESSES } from '@/lib/config'
 
@@ -60,18 +52,10 @@ const ERC3643TokenAddress =
 export function TokenManagerTab() {
   const [transactions, setTransactions] = useState<TokenTransaction[]>([])
   const [mintForm, setMintForm] = useState({ address: '', amount: '' })
-  const [transferForm, setTransferForm] = useState({
-    from: '',
-    to: '',
-    amount: '',
-  })
-  // const [freezeForm, setFreezeForm] = useState({ address: '' })
   const [tokenDetails, setTokenDetails] = useState<TokenDetails | null>(null)
   const [isProcessing, setIsProcessing] = useState(false)
   const [isLoadingDetails, setIsLoadingDetails] = useState(true)
   const { toast } = useToast()
-  const [freezeAddress, setFreezeAddress] = useState('')
-  const [freezeAction, setFreezeAction] = useState('freeze')
   const publicClient = usePublicClient()
 
   const fetchRecentTransactions = async () => {
@@ -230,145 +214,6 @@ export function TokenManagerTab() {
     }
   }
 
-  const handleForceTransfer = async () => {
-    if (!transferForm.from || !transferForm.to || !transferForm.amount) {
-      toast({
-        title: 'Missing Information',
-        description: 'Please provide from address, to address, and amount',
-        variant: 'destructive',
-      })
-      return
-    }
-
-    setIsProcessing(true)
-
-    try {
-      await new Promise(resolve => setTimeout(resolve, 2000))
-
-      const transaction: TokenTransaction = {
-        type: 'transfer',
-        userAddress: `${transferForm.from} → ${transferForm.to}`,
-        amount: transferForm.amount,
-        timestamp: new Date().toISOString(),
-        status: 'success',
-      }
-
-      setTransactions([transaction, ...transactions])
-      setTransferForm({ from: '', to: '', amount: '' })
-
-      toast({
-        title: 'Force Transfer Complete',
-        description: 'Compliance override transfer executed successfully',
-        variant: 'default',
-      })
-    } catch (error) {
-      toast({
-        title: 'Transfer Failed',
-        description: 'Transaction failed. Please try again.',
-        variant: 'destructive',
-      })
-      console.log('error', error)
-    } finally {
-      setIsProcessing(false)
-    }
-  }
-
-  // const handleFreezeUser = async () => {
-  //   if (!freezeForm.address) {
-  //     toast({
-  //       title: 'Missing Address',
-  //       description: 'Please provide user address to freeze',
-  //       variant: 'destructive',
-  //     })
-  //     return
-  //   }
-
-  //   setIsProcessing(true)
-
-  //   try {
-  //     await new Promise(resolve => setTimeout(resolve, 1500))
-
-  //     const transaction: TokenTransaction = {
-  //       type: 'freeze',
-  //       userAddress: freezeForm.address,
-  //       timestamp: new Date().toISOString(),
-  //       status: 'success',
-  //     }
-
-  //     setTransactions([transaction, ...transactions])
-  //     setFreezeForm({ address: '' })
-
-  //     toast({
-  //       title: 'User Frozen',
-  //       description: `User ${freezeForm.address.slice(
-  //         0,
-  //         6
-  //       )}...${freezeForm.address.slice(-4)} has been frozen`,
-  //       variant: 'default',
-  //     })
-  //   } catch (error) {
-  //     toast({
-  //       title: 'Freeze Failed',
-  //       description: 'Transaction failed. Please try again.',
-  //       variant: 'destructive',
-  //     })
-  //   } finally {
-  //     setIsProcessing(false)
-  //   }
-  // }
-
-  const handleFreezeAddress = async () => {
-    if (!freezeAddress) {
-      toast({
-        title: 'Missing Address',
-        description: 'Please provide an address to freeze/unfreeze',
-        variant: 'destructive',
-      })
-      return
-    }
-
-    setIsProcessing(true)
-
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1500))
-
-      const result = await writeContract({
-        address: ERC3643TokenAddress,
-        abi: ERC3643TokenABI,
-        functionName: 'setAddressFrozen',
-        args: [freezeAddress, freezeAction === 'freeze'],
-      })
-
-      if (result) {
-        console.log('result', result)
-        toast({
-          title: `${
-            freezeAction.charAt(0).toUpperCase() + freezeAction.slice(1)
-          } Success`,
-          description: `${
-            freezeAction.charAt(0).toUpperCase() + freezeAction.slice(1)
-          }ed address ${freezeAddress.slice(0, 6)}...${freezeAddress.slice(
-            -4
-          )}`,
-          variant: 'default',
-        })
-        setFreezeAddress('')
-        setFreezeAction('freeze')
-      }
-    } catch (error) {
-      toast({
-        title: `${
-          freezeAction.charAt(0).toUpperCase() + freezeAction.slice(1)
-        } Failed`,
-        description: 'Transaction failed. Please try again.',
-        variant: 'destructive',
-      })
-      console.log('error', error)
-    } finally {
-      setIsProcessing(false)
-    }
-  }
-
   const formatAddress = (addr: string) => {
     if (addr.includes('→')) return addr
     return `${addr.slice(0, 6)}...${addr.slice(-4)}`
@@ -417,8 +262,6 @@ export function TokenManagerTab() {
       <Tabs defaultValue="mint" className="space-y-6">
         <TabsList className="grid w-full grid-cols-3 bg-secondary/50">
           <TabsTrigger value="mint">Mint Tokens</TabsTrigger>
-          <TabsTrigger value="transfer">Force Transfer</TabsTrigger>
-          <TabsTrigger value="freeze">Freeze/Unfreeze</TabsTrigger>
         </TabsList>
 
         <TabsContent value="mint">
@@ -589,144 +432,6 @@ export function TokenManagerTab() {
                     </Button>
                   </div>
                 )}
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="transfer">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card className="bg-gradient-card shadow-card">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Send className="h-5 w-5" />
-                  Force Transfer
-                </CardTitle>
-                <CardDescription>
-                  Override compliance checks for emergency transfers
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-start gap-2 p-3 rounded-lg bg-warning/10 border border-warning/20">
-                  <AlertTriangle className="h-4 w-4 text-warning mt-0.5" />
-                  <p className="text-sm text-muted-foreground">
-                    Force transfers bypass normal compliance checks. Use only
-                    for emergency situations or testing purposes.
-                  </p>
-                </div>
-
-                <div className="space-y-3">
-                  <div>
-                    <Label htmlFor="transfer-from">From Address</Label>
-                    <Input
-                      id="transfer-from"
-                      placeholder="0x..."
-                      value={transferForm.from}
-                      onChange={e =>
-                        setTransferForm({
-                          ...transferForm,
-                          from: e.target.value,
-                        })
-                      }
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="transfer-to">To Address</Label>
-                    <Input
-                      id="transfer-to"
-                      placeholder="0x..."
-                      value={transferForm.to}
-                      onChange={e =>
-                        setTransferForm({ ...transferForm, to: e.target.value })
-                      }
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="transfer-amount">Amount</Label>
-                    <Input
-                      id="transfer-amount"
-                      type="number"
-                      placeholder="50"
-                      value={transferForm.amount}
-                      onChange={e =>
-                        setTransferForm({
-                          ...transferForm,
-                          amount: e.target.value,
-                        })
-                      }
-                    />
-                  </div>
-
-                  <Button
-                    onClick={handleForceTransfer}
-                    className="w-full"
-                    variant="warning"
-                    disabled={isProcessing}
-                  >
-                    {isProcessing ? 'Processing...' : 'Force Transfer'}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="freeze">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card className="bg-gradient-card shadow-card">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Shield className="h-5 w-5" />
-                  Address Management
-                </CardTitle>
-                <CardDescription>
-                  Freeze/unfreeze addresses and manage token operations
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="freeze-address">
-                      Address to Freeze/Unfreeze
-                    </Label>
-                    <Input
-                      id="freeze-address"
-                      placeholder="0x..."
-                      value={freezeAddress}
-                      onChange={e => setFreezeAddress(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="freeze-status">Action</Label>
-                    <Select
-                      value={freezeAction}
-                      onValueChange={setFreezeAction}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select action" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="freeze">Freeze Address</SelectItem>
-                        <SelectItem value="unfreeze">
-                          Unfreeze Address
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                <Button
-                  onClick={handleFreezeAddress}
-                  className="w-full"
-                  variant="outline"
-                  disabled={!freezeAddress}
-                >
-                  {freezeAction === 'freeze'
-                    ? 'Freeze Address'
-                    : 'Unfreeze Address'}
-                </Button>
               </CardContent>
             </Card>
           </div>

@@ -97,6 +97,7 @@ export function IssueClaimsTab() {
           args: [currentUser],
         })
         setIsAuthorizedIssuer(result as boolean)
+        setIsLoading(false)
       } catch (error) {
         console.error('Error checking issuer status:', error)
         setIsAuthorizedIssuer(false)

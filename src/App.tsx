@@ -3,17 +3,17 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { configureChains, createConfig, WagmiConfig } from 'wagmi'
 import { InjectedConnector } from 'wagmi/connectors/injected'
 import { publicProvider } from 'wagmi/providers/public'
-import { MonadTestnet } from './custom-chains/MonadTestnet'
 import Index from './pages/Index'
 import NotFound from './pages/NotFound'
 import { TooltipProvider } from './components/ui/tooltip'
 import { Toaster } from './components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { WatrTestnet } from './custom-chains/WatrTestnet'
 
 const queryClient = new QueryClient()
 
-const chains = [MonadTestnet]
+const chains = [WatrTestnet]
 
 const { publicClient, webSocketPublicClient } = configureChains(chains, [
   publicProvider(),
