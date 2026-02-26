@@ -273,10 +273,6 @@ ERC3643_PLAYGROUND/
 
 Set the admin address in `src/lib/config.ts`:
 
-```typescript
-export const ADMIN_ADDRESS = '0x35C6e706EE23CD898b2C15fEB20f0fE726E734D2'
-```
-
 ### Claim Topics
 
 Predefined claim topics in `src/lib/config.ts`:

@@ -8,6 +8,7 @@ import { ADMIN_ADDRESS, CONTRACT_ADDRESSES } from '../lib/config'
 const Admin = ADMIN_ADDRESS as `0x${string}`
 const TrustedIssuersRegistryAddress =
   CONTRACT_ADDRESSES.TRUST_ISSUER_REGISTRY_ADDRESS
+console.log('Admin address from config:', Admin)
 
 export function useWalletConnection() {
   const { toast } = useToast()
