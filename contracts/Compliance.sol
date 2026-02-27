@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "./IdentityRegistry1.sol";
-import "./TrustIssuersRegistry.sol";
-import "./ClaimTopicsRegistry.sol";
+import "./IdentityRegistry.sol";
+import "./TrustedIssuerRegistry.sol";
+import "./ClaimTopicRegistry.sol";
 
 interface IExtendedIdentity {
     function isClaimValid(uint256 topic) external view returns (bool, uint256, uint256);
@@ -11,15 +11,15 @@ interface IExtendedIdentity {
 
 contract Compliance {
     IdentityRegistry public identityRegistry;
-    TrustedIssuersRegistry public trustedIssuers;
-    ClaimTopicsRegistry public claimTopics;
+    TrustedIssuerRegistry public trustedIssuers;
+    ClaimTopicRegistry public claimTopics;
 
     uint256 public constant MAX_TRANSFER_LIMIT = 50 wei; // 50 tokens with 18 decimals
 
     constructor(
         IdentityRegistry _identityRegistry,
-        TrustedIssuersRegistry _trustedIssuers,
-        ClaimTopicsRegistry _claimTopics
+        TrustedIssuerRegistry _trustedIssuers,
+        ClaimTopicRegistry _claimTopics
     ) {
         identityRegistry = _identityRegistry;
         trustedIssuers = _trustedIssuers;

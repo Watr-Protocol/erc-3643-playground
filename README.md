@@ -1,22 +1,6 @@
 # ERC3643_PLAYGROUND
 
-A comprehensive ERC-3643 compliant token management platform built on the Monad Testnet. ERC3643_PLAYGROUND enables regulated token transfers through identity verification, claims management, and compliance enforcement.
-
-## 📋 Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Smart Contracts](#smart-contracts)
-- [Project Structure](#project-structure)
-- [Installation & Setup](#installation--setup)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Development](#development)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
+A comprehensive ERC-3643 compliant token management platform built on the Watr Testnet. ERC3643_PLAYGROUND enables regulated token transfers through identity verification, claims management, and compliance enforcement.
 
 ## 🎯 Overview
 
@@ -75,7 +59,7 @@ The platform ensures that only verified entities with valid claims can hold and 
 ### Blockchain
 
 - **Solidity 0.8.20** - Smart contract language
-- **Monad Testnet** - Blockchain network
+- **Watr Testnet** - Blockchain network
 - **OpenZeppelin** - Security-tested contracts
 
 ### Development Tools
@@ -112,7 +96,7 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
                         │
                         ▼
               ┌─────────────────┐
-              │  Monad Testnet  │
+              │  Watr Testnet  │
               └─────────────────┘
 ```
 
@@ -148,72 +132,9 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
 7. **TokenFactory.sol**
    - Factory for deploying identity contracts
 
-### Contract Addresses (Monad Testnet)
+### Contract Deployment steps (Watr Testnet)
 
-Update these in `src/lib/config.ts`:
-
-```typescript
-CONTRACT_ADDRESSES = {
-  CLAIM_TOPIC_REGISTRY_ADDRESS: '0x818D3064C6EBC25944E772FF0d8cF3619c55c119',
-  TRUST_ISSUER_REGISTRY_ADDRESS: '0x32eD60F99e32247EB6F96750CD8d9554E4312F1e',
-  IDENTITY_ADDRESS: '0x0896e493139DD787e127689b7865014b7BCF223C',
-  IDENTITY_REGISTRY_ADDRESS: '0xBF2EF820F4f22aA7d8bA65d1DaEDe439E077E640',
-  COMPLIANCE_CONTRACT_ADDRESS: '0xc64eA10309195350bB6843A6B57Fb6aab5CAb0E6',
-  ERC3643_CONTRACT_ADDRESS: '0x5237941729BEd7a4cdeF5Ac42ed7645a80cd633B',
-}
-```
-
-## 📁 Project Structure
-
-```
-ERC3643_PLAYGROUND/
-├── contracts/                    # Smart contracts
-│   ├── ClaimTopicRegistry.sol
-│   ├── Compliance.sol
-│   ├── ERC3643Token.sol
-│   ├── Identity.sol
-│   ├── IdentityRegistry.sol
-│   ├── TokenFactory.sol
-│   └── TrustedIssuersRegistry.sol
-├── contracts-abi-files/          # Contract ABIs and bytecode
-│   ├── ClaimTopicsABI.json
-│   ├── ComplianceABI.json
-│   ├── ERC3643TokenABI.json
-│   ├── IdentityABI.json
-│   ├── IdentityRegistryABI.json
-│   ├── Identity_Bytecode.js
-│   ├── TokenFactoryABI.json
-│   └── TrustedIssuersABI.json
-├── src/
-│   ├── components/               # React components
-│   │   ├── claim-request/        # Claim request components
-│   │   ├── custom-components/    # Custom components
-│   │   ├── ui/                   # shadcn/ui components
-│   │   └── ErrorBoundary.tsx
-│   ├── custom-chains/            # Chain configurations
-│   │   └── MonadTestnet.ts
-│   ├── hooks/                    # Custom React hooks
-│   │   ├── use-toast.ts
-│   │   └── use-wallet-connection.ts
-│   ├── lib/                      # Utilities and config
-│   │   ├── config.ts             # App configuration
-│   │   └── utils.ts
-│   ├── pages/                    # Page components
-│   │   ├── admin-dashboard/      # Admin interface
-│   │   ├── issuer-dashboard/     # Issuer interface
-│   │   ├── user-dashboard/       # User interface
-│   │   ├── Index.tsx
-│   │   ├── NotFound.tsx
-│   │   └── Overview.tsx
-│   ├── App.tsx                   # Main app component
-│   ├── main.tsx                  # Entry point
-│   └── index.css                 # Global styles
-├── .env                          # Environment variables
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── README.md
-```
+write this in it
 
 ## 🚀 Installation & Setup
 
@@ -221,7 +142,7 @@ ERC3643_PLAYGROUND/
 
 - **Node.js** 18+ and npm
 - **MetaMask** or compatible Web3 wallet
-- **Monad Testnet** configured in your wallet
+- **Watr Testnet** configured in your wallet
 
 ### Installation Steps
 
@@ -242,7 +163,8 @@ ERC3643_PLAYGROUND/
    Create a `.env` file in the root directory (if needed):
 
    ```env
-   VITE_RPC_URL=https://testnet-rpc.monad.xyz/
+   WATR_RPC=https://rpc.testnet.watr.org/ext/bc/2ZZiR6T2sJjebQguABb53rRpzme8zfK4R9zt5vMM8MX1oUm3g/rpc
+   PRIVATE_KEY=0xYOUR_PRIVATE_KEY
    ```
 
 4. **Update contract addresses**
@@ -257,21 +179,16 @@ ERC3643_PLAYGROUND/
 6. **Open in browser**
    Navigate to `http://localhost:5173`
 
-### Configure MetaMask for Monad Testnet
+### Configure MetaMask for Watr Testnet
 
 1. Open MetaMask and go to Settings → Networks → Add Network
 2. Add the following details:
-   - **Network Name**: Monad Testnet
-   - **RPC URL**: `https://testnet-rpc.monad.xyz/`
-   - **Chain ID**: `10143`
-   - **Currency Symbol**: `MON`
-   - **Block Explorer**: `https://testnet.monadexplorer.com/`
-
-## ⚙️ Configuration
-
-### Admin Address
-
-Set the admin address in `src/lib/config.ts`:
+   For Watr Testnet
+   - **Network Name**: Watr Testnet
+   - **RPC URL**: `https://rpc.testnet.watr.org/ext/bc/2ZZiR6T2sJjebQguABb53rRpzme8zfK4R9zt5vMM8MX1oUm3g/rpc`
+   - **Chain ID**: `92870`
+   - **Currency Symbol**: `WATR`
+   - **Block Explorer**: `https://explorer.testnet.watr.org`
 
 ### Claim Topics
 
@@ -355,21 +272,125 @@ The project uses:
 - **Prettier** for code formatting
 - **TypeScript** for type checking
 
-### Smart Contract Development
+### Smart Contract Deployment
 
-To compile and deploy contracts:
+To deploy the smart contracts on the Watr Testnet, follow these steps:
 
-1. Install Hardhat or Foundry
-2. Configure network settings
-3. Deploy contracts in order:
-   - ClaimTopicRegistry
-   - TrustedIssuersRegistry
-   - IdentityRegistry
-   - Compliance
-   - ERC3643Token
-4. Update addresses in `src/lib/config.ts`
+1. **Set up your environment**
+   - Ensure you have Node.js (v18+) and npm installed.
+   - Install Hardhat globally if not already installed:
+     ```bash
+     npm install -g hardhat
+     ```
 
-## 🚢 Deployment
+2. **Compile the contracts**
+   - Navigate to the project directory and run:
+     ```bash
+     npx hardhat compile
+     ```
+
+3. **Configure the network**
+   - Update the `hardhat.config.ts` file with the Watr Testnet RPC URL and your private key:
+     ```typescript
+     networks: {
+       watr: {
+         url: "https://rpc.testnet.watr.org/ext/bc/2ZZiR6T2sJjebQguABb53rRpzme8zfK4R9zt5vMM8MX1oUm3g/rpc",
+         accounts: ["0xYOUR_PRIVATE_KEY"]
+       }
+     }
+     ```
+
+4. **Deploy the contracts**
+   - Deploy the contracts in the following order:
+     - `ClaimTopicRegistry`
+     - `TrustedIssuersRegistry`
+     - `IdentityRegistry`
+     - `Compliance`
+     - `ERC3643Token`
+   - Use the Hardhat deployment script:
+     ```bash
+     npx hardhat run scripts/deploy.ts --network watr
+     ```
+
+5. **Verify the deployment**
+   - Note down the deployed contract addresses from the console output.
+   - Verify the contracts on the Watr Testnet Explorer (if applicable).
+
+6. **Update the configuration**
+   - Add the deployed contract addresses to `src/lib/config.ts`:
+     ```typescript
+     export const CONTRACT_ADDRESSES = {
+       ClaimTopicRegistry: '0x...',
+       TrustedIssuersRegistry: '0x...',
+       IdentityRegistry: '0x...',
+       Compliance: '0x...',
+       ERC3643Token: '0x...',
+     }
+     ```
+
+7. **Test the deployment**
+   - Use the provided scripts or frontend to interact with the deployed contracts and ensure everything works as expected.
+
+By following these steps, you can successfully deploy the smart contracts to the Watr Testnet and integrate them into your ERC3643 playground.### Smart Contract Deployment
+
+To deploy the smart contracts on the Watr Testnet, follow these steps:
+
+1. **Set up your environment**
+   - Ensure you have Node.js (v18+) and npm installed.
+   - Install Hardhat globally if not already installed:
+     ```bash
+     npm install -g hardhat
+     ```
+
+2. **Compile the contracts**
+   - Navigate to the project directory and run:
+     ```bash
+     npx hardhat compile
+     ```
+
+3. **Configure the network**
+   - Update the `hardhat.config.ts` file with the Watr Testnet RPC URL and your private key:
+     ```typescript
+     networks: {
+       watr: {
+         url: "https://rpc.testnet.watr.org/ext/bc/2ZZiR6T2sJjebQguABb53rRpzme8zfK4R9zt5vMM8MX1oUmg/rpc",
+         accounts: ["0xYOUR_PRIVATE_KEY"]
+       }
+     }
+     ```
+
+4. **Deploy the contracts**
+   - Deploy the contracts in the following order:
+     - `ClaimTopicRegistry`
+     - `TrustedIssuersRegistry`
+     - `IdentityRegistry`
+     - `Compliance`
+     - `ERC3643Token`
+   - Use the Hardhat deployment script:
+     ```bash
+     npx hardhat run scripts/deploy.ts --network watr
+     ```
+
+5. **Verify the deployment**
+   - Note down the deployed contract addresses from the console output.
+   - Verify the contracts on the Watr Testnet Explorer (if applicable).
+
+6. **Update the configuration**
+   - Add the deployed contract addresses to `src/lib/config.ts`:
+     ```typescript
+     export const CONTRACT_ADDRESSES = {
+       ClaimTopicRegistry: '0x...',
+       TrustedIssuersRegistry: '0x...',
+       IdentityRegistry: '0x...',
+       Compliance: '0x...',
+       ERC3643Token: '0x...',
+     }
+     ```
+
+7. **Test the deployment**
+   - Use the provided scripts or frontend to interact with the deployed contracts and ensure everything works as expected.
+
+By following these steps, you can successfully deploy the smart contracts to the Watr Testnet and integrate them into your ERC3643 playground.
 
 ### Build for Production
 
@@ -382,43 +403,6 @@ The build output will be in the `dist/` directory.
 ### Deploy to Hosting
 
 The project is configured for deployment to multiple platforms. See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for detailed instructions.
-
-**Quick Deploy Options:**
-
-1. **Vercel** (Recommended - Easiest)
-
-   ```bash
-   npm i -g vercel
-   vercel --prod
-   ```
-
-   Or connect your GitHub repo at [vercel.com](https://vercel.com) for automatic deployments.
-
-2. **Netlify**
-
-   ```bash
-   npm i -g netlify-cli
-   netlify deploy --prod
-   ```
-
-   Or connect your GitHub repo at [netlify.com](https://netlify.com).
-
-3. **GitHub Pages**
-   - Push to `main` branch
-   - GitHub Actions will automatically deploy (see `.github/workflows/deploy.yml`)
-   - Enable in repository Settings → Pages
-
-4. **Other Platforms**
-   - Cloudflare Pages
-   - AWS S3 + CloudFront
-   - IPFS
-   - Any static hosting service
-
-All deployment configurations are included:
-
-- `vercel.json` - Vercel configuration
-- `netlify.toml` - Netlify configuration
-- `.github/workflows/deploy.yml` - GitHub Pages automation
 
 ### Environment-Specific Builds
 
@@ -440,23 +424,13 @@ Update contract addresses in `src/lib/config.ts` for different environments (tes
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📝 License
-
-This project is licensed under the MIT License.
-
 ## 🙏 Acknowledgments
 
 - **ERC-3643 Standard** - Token for Compliant Securities
 - **OpenZeppelin** - Secure smart contract libraries
-- **Monad** - High-performance blockchain
+- **Watr** - High-performance blockchain
 - **shadcn/ui** - Beautiful UI components
 
-## 📞 Support
-
-For issues, questions, or contributions, please open an issue on the repository.
-
----
-
-**Built with ❤️ for compliant tokenization on Monad Testnet**
+**Built with ❤️ for compliant tokenization on Watr Testnet**
 
 # ERC3643_Playground

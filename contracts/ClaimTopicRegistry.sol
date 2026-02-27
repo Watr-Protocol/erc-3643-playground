@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract ClaimTopicsRegistry {
+contract ClaimTopicRegistry {
     uint256[] public requiredTopics;
     mapping(uint256 => string) public topicNames;
     mapping(uint256 => string) public topicDescription;

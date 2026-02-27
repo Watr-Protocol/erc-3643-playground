@@ -7,7 +7,7 @@ interface IClaimTopicsRegistry {
     function topicExists(uint256 topic) external view returns (bool);
 }
 
-contract TrustedIssuersRegistry {
+contract TrustedIssuerRegistry {
     address[] public issuers;
     // issuer => list of authorized claim topics
     mapping(address => uint256[]) public trustedIssuersTopics;
