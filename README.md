@@ -2,6 +2,20 @@
 
 A comprehensive ERC-3643 compliant token management platform built on the Watr Testnet. ERC3643_PLAYGROUND enables regulated token transfers through identity verification, claims management, and compliance enforcement.
 
+
+## 📋 Table of Contents
+
+- [🎯 Overview](#-overview)
+- [✨ Features](#-features)
+- [🛠 Tech Stack](#-tech-stack)
+- [🏗 Architecture](#-architecture)
+- [📜 Smart Contracts](#-smart-contracts)
+- [🚀 Installation & Setup](#-installation--setup)
+- [📖 Usage](#-usage)
+- [💻 Development](#-development)
+- [🔐 Security Considerations](#-security-considerations)
+- [🙏 Acknowledgments](#-acknowledgments)
+
 ## ERC3643 FLOW Diagram
 <img width="1532" height="810" alt="Screenshot from 2025-12-13 17-57-03" src="https://github.com/user-attachments/assets/86e82783-ee1c-4c4b-a288-336e54beffed" />
 
@@ -131,10 +145,6 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
 6. **ERC3643Token.sol**
    - ERC-3643 compliant token implementation
    - Integrates with Compliance contract
-
-### Contract Deployment steps (Watr Testnet)
-
-write this in it
 
 ## 🚀 Installation & Setup
 
@@ -345,7 +355,6 @@ By following these steps, you can successfully deploy the smart contracts to the
 ```bash
 npm run build
 ```
-
 The build output will be in the `dist/` directory.
 
 ### Environment-Specific Builds
