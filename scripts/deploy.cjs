@@ -27,6 +27,14 @@ async function main() {
   console.log('TrustedIssuerRegistry:', await trustedIssuerRegistry.address)
 
   /*
+   * 3. Deploy Identity
+   */
+  const Identity = await hre.ethers.getContractFactory('Identity')
+  const identity = await Identity.deploy(claimTopicRegistry.address) // Pass the ClaimTopicRegistry address to the Identity constructor
+  await identity.deployed()
+  console.log('Identity:', await identity.address)
+
+  /*
    * 3️⃣ Deploy IdentityRegistry
   
    */
