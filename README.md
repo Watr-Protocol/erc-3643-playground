@@ -2,6 +2,39 @@
 
 A comprehensive ERC-3643 compliant token management platform built on the Watr Testnet. ERC3643_PLAYGROUND enables regulated token transfers through identity verification, claims management, and compliance enforcement.
 
+
+## 📋 Table of Contents
+
+- [🎯 Overview](#-overview)
+- [✨ Features](#-features)
+  - [For Administrators](#for-administrators)
+  - [For Trusted Issuers](#for-trusted-issuers)
+  - [For Users](#for-users)
+- [🛠 Tech Stack](#-tech-stack)
+  - [Frontend](#frontend)
+  - [Blockchain](#blockchain)
+  - [Development Tools](#development-tools)
+- [🏗 Architecture](#-architecture)
+- [📜 Smart Contracts](#-smart-contracts)
+  - [Core Contracts](#core-contracts)
+- [🚀 Installation & Setup](#-installation--setup)
+  - [Prerequisites](#prerequisites)
+  - [Installation Steps](#installation-steps)
+  - [Configure MetaMask for Watr Testnet](#configure-metamask-for-watr-testnet)
+  - [Claim Topics](#claim-topics)
+- [📖 Usage](#-usage)
+  - [For Administrators](#for-administrators-1)
+  - [For Trusted Issuers](#for-trusted-issuers-1)
+  - [For Users](#for-users-1)
+- [💻 Development](#-development)
+  - [Available Scripts](#available-scripts)
+  - [Code Style](#code-style)
+  - [Smart Contract Deployment](#smart-contract-deployment)
+  - [Build for Production](#build-for-production)
+  - [Environment-Specific Builds](#environment-specific-builds)
+- [🔐 Security Considerations](#-security-considerations)
+- [🙏 Acknowledgments](#-acknowledgments)
+
 ## ERC3643 FLOW Diagram
 <img width="1532" height="810" alt="Screenshot from 2025-12-13 17-57-03" src="https://github.com/user-attachments/assets/86e82783-ee1c-4c4b-a288-336e54beffed" />
 
@@ -131,10 +164,6 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
 6. **ERC3643Token.sol**
    - ERC-3643 compliant token implementation
    - Integrates with Compliance contract
-
-### Contract Deployment steps (Watr Testnet)
-
-write this in it
 
 ## 🚀 Installation & Setup
 
@@ -345,7 +374,6 @@ By following these steps, you can successfully deploy the smart contracts to the
 ```bash
 npm run build
 ```
-
 The build output will be in the `dist/` directory.
 
 ### Environment-Specific Builds
