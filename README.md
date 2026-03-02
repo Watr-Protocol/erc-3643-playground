@@ -2,6 +2,9 @@
 
 A comprehensive ERC-3643 compliant token management platform built on the Watr Testnet. ERC3643_PLAYGROUND enables regulated token transfers through identity verification, claims management, and compliance enforcement.
 
+## ERC3643 FLOW Diagram
+<img width="1532" height="810" alt="Screenshot from 2025-12-13 17-57-03" src="https://github.com/user-attachments/assets/86e82783-ee1c-4c4b-a288-336e54beffed" />
+
 ## 🎯 Overview
 
 ERC3643_PLAYGROUND is a decentralized application (DApp) that implements the ERC-3643 standard for compliant security tokens. It provides a complete framework for:
@@ -128,9 +131,6 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
 6. **ERC3643Token.sol**
    - ERC-3643 compliant token implementation
    - Integrates with Compliance contract
-
-7. **TokenFactory.sol**
-   - Factory for deploying identity contracts
 
 ### Contract Deployment steps (Watr Testnet)
 
@@ -338,65 +338,6 @@ To deploy the smart contracts on the Watr Testnet, follow these steps:
 7. **Test the deployment**
    - Use the provided scripts or frontend to interact with the deployed contracts and ensure everything works as expected.
 
-By following these steps, you can successfully deploy the smart contracts to the Watr Testnet and integrate them into your ERC3643 playground.### Smart Contract Deployment
-
-To deploy the smart contracts on the Watr Testnet, follow these steps:
-
-1. **Set up your environment**
-   - Ensure you have Node.js (v18+) and npm installed.
-   - Install Hardhat globally if not already installed:
-     ```bash
-     npm install -g hardhat
-     ```
-
-2. **Compile the contracts**
-   - Navigate to the project directory and run:
-     ```bash
-     npx hardhat compile
-     ```
-
-3. **Configure the network**
-   - Update the `hardhat.config.ts` file with the Watr Testnet RPC URL and your private key:
-     ```typescript
-     networks: {
-       watr: {
-         url: "https://rpc.testnet.watr.org/ext/bc/2ZZiR6T2sJjebQguABb53rRpzme8zfK4R9zt5vMM8MX1oUmg/rpc",
-         accounts: ["0xYOUR_PRIVATE_KEY"]
-       }
-     }
-     ```
-
-4. **Deploy the contracts**
-   - Deploy the contracts in the following order:
-     - `ClaimTopicRegistry`
-     - `TrustedIssuersRegistry`
-     - `IdentityRegistry`
-     - `Compliance`
-     - `ERC3643Token`
-   - Use the Hardhat deployment script:
-     ```bash
-     npx hardhat run scripts/deploy.ts --network watr
-     ```
-
-5. **Verify the deployment**
-   - Note down the deployed contract addresses from the console output.
-   - Verify the contracts on the Watr Testnet Explorer (if applicable).
-
-6. **Update the configuration**
-   - Add the deployed contract addresses to `src/lib/config.ts`:
-     ```typescript
-     export const CONTRACT_ADDRESSES = {
-       ClaimTopicRegistry: '0x...',
-       TrustedIssuersRegistry: '0x...',
-       IdentityRegistry: '0x...',
-       Compliance: '0x...',
-       ERC3643Token: '0x...',
-     }
-     ```
-
-7. **Test the deployment**
-   - Use the provided scripts or frontend to interact with the deployed contracts and ensure everything works as expected.
-
 By following these steps, you can successfully deploy the smart contracts to the Watr Testnet and integrate them into your ERC3643 playground.
 
 ### Build for Production
@@ -406,10 +347,6 @@ npm run build
 ```
 
 The build output will be in the `dist/` directory.
-
-### Deploy to Hosting
-
-The project is configured for deployment to multiple platforms. See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for detailed instructions.
 
 ### Environment-Specific Builds
 
@@ -422,14 +359,6 @@ Update contract addresses in `src/lib/config.ts` for different environments (tes
 - **Access Control**: Review all `onlyAdmin` and `onlyOwner` modifiers
 - **Input Validation**: Validate all user inputs
 - **Gas Optimization**: Review gas costs for production deployment
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
 
 ## 🙏 Acknowledgments
 
