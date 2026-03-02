@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 *.env
+artifacts
+cache
 
 # Editor directories and files
 .vscode/*
