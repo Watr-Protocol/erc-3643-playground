@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Card,
   CardContent,
@@ -12,12 +12,12 @@ import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Send, AlertTriangle, CheckCircle, Info } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
-import { useAccount, useContractEvent, useContractRead } from 'wagmi'
+import { useAccount, useContractRead, usePublicClient } from 'wagmi'
 import { CONTRACT_ADDRESSES, EDUCATIONAL_MESSAGES } from '@/lib/config'
 import ERC3643TokenABI from '../../../contracts-abi-files/ERC3643TokenABI.json'
 import ComplianceABI from '../../../contracts-abi-files/ComplianceABI.json'
 import { writeContract } from '@wagmi/core'
-import { Address, formatUnits, isAddress } from 'viem'
+import { formatUnits, isAddress } from 'viem'
 
 const ERC3643TokenAddress =
   CONTRACT_ADDRESSES.ERC3643_CONTRACT_ADDRESS as `0x${string}`
@@ -31,13 +31,14 @@ interface TokenTransfer {
   timestamp: string
   status?: string // Optional now
 }
-interface TransferEvent {
-  from: Address
-  to: Address
-  value: bigint
-}
+// interface TransferEvent {
+//   from: Address
+//   to: Address
+//   value: bigint
+// }
 
 export function TransferTokenTab() {
+  const publicClient = usePublicClient()
   const [transferForm, setTransferForm] = useState({ to: '', amount: '' })
   // const [transfers, setTransfers] = useState<TokenTransfer[]>([]);
   const [isTransferring, setIsTransferring] = useState(false)
@@ -46,24 +47,70 @@ export function TransferTokenTab() {
   const { toast } = useToast()
   const [eventTransfers, setEventTransfers] = useState<TokenTransfer[]>([])
 
-  useContractEvent({
-    address: ERC3643TokenAddress,
-    abi: ERC3643TokenABI,
-    eventName: 'Transfer',
-    listener: logs => {
-      const typedLogs = logs as unknown as { args: TransferEvent }[]
+  useEffect(() => {
+    const fetchTransfers = async () => {
+      if (!publicClient) return
 
-      const newTransfers = typedLogs.map(log => ({
-        from: log.args.from,
-        to: log.args.to,
-        amount: formatUnits(log.args.value, 18),
-        timestamp: new Date().toISOString(),
-        status: 'success',
-      }))
+      const logs = await publicClient.getLogs({
+        address: ERC3643TokenAddress,
+        event: {
+          type: 'event',
+          name: 'Transfer',
+          inputs: [
+            { indexed: true, name: 'from', type: 'address' },
+            { indexed: true, name: 'to', type: 'address' },
+            { indexed: false, name: 'value', type: 'uint256' },
+          ],
+        },
+        fromBlock: BigInt(0),
+        toBlock: 'latest',
+      })
 
-      setEventTransfers(prev => [...newTransfers, ...prev])
-    },
-  })
+      console.log('Fetched logs:', logs)
+
+      const transfers = await Promise.all(
+        logs
+          .filter(log => log.args?.from && log.args?.to)
+          .map(async log => {
+            const block = await publicClient.getBlock({
+              blockNumber: log.blockNumber,
+            })
+
+            return {
+              from: log.args?.from as string,
+              to: log.args?.to as string,
+              amount: formatUnits(log.args?.value ?? 0n, 18),
+              timestamp: new Date(Number(block.timestamp) * 1000).toISOString(),
+              txHash: log.transactionHash,
+              status: 'success',
+            }
+          })
+      )
+
+      setEventTransfers(transfers.reverse() as TokenTransfer[])
+    }
+
+    fetchTransfers()
+  }, [publicClient])
+
+  // useContractEvent({
+  //   address: ERC3643TokenAddress,
+  //   abi: ERC3643TokenABI,
+  //   eventName: 'Transfer',
+  //   listener: logs => {
+  //     const typedLogs = logs as unknown as { args: TransferEvent }[]
+
+  //     const newTransfers = typedLogs.map(log => ({
+  //       from: log.args.from,
+  //       to: log.args.to,
+  //       amount: formatUnits(log.args.value, 18),
+  //       timestamp: new Date().toISOString(),
+  //       status: 'success',
+  //     }))
+
+  //     setEventTransfers(prev => [...newTransfers, ...prev])
+  //   },
+  // })
 
   const Balance = useContractRead({
     address: ERC3643TokenAddress,
