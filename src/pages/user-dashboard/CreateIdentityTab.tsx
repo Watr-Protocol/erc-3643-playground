@@ -43,6 +43,8 @@ import { Label } from '@/components/ui/label'
 
 const IdentityRegistryAddress =
   CONTRACT_ADDRESSES.IDENTITY_REGISTRY_ADDRESS as `0x${string}`
+const claimTopicsRegistryAddress =
+  CONTRACT_ADDRESSES.CLAIM_TOPIC_REGISTRY_ADDRESS as `0x${string}`
 
 export function CreateIdentityTab() {
   const [isDeploying, setIsDeploying] = useState(false)
@@ -117,6 +119,7 @@ export function CreateIdentityTab() {
         bytecode: IdentityBytecode,
         account: address,
         chain: chain,
+        args: [claimTopicsRegistryAddress],
       })
 
       if (hash) {
@@ -125,7 +128,6 @@ export function CreateIdentityTab() {
         })
         const contractAddress = receipt.contractAddress
         console.log('hash', hash)
-        
         if (contractAddress) {
           setIdentityAddress(contractAddress)
           toast({
