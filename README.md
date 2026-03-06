@@ -1,7 +1,6 @@
-# ERC3643_PLAYGROUND
+# ERC-3643-playground
 
-A comprehensive ERC-3643 compliant token management platform built on the Watr Testnet. ERC3643_PLAYGROUND enables regulated token transfers through identity verification, claims management, and compliance enforcement.
-
+A comprehensive ERC-3643 compliant token management platform built on the Watr Testnet. ERC-3643-playground enables regulated token transfers through identity verification, claims management, and compliance enforcement.
 
 ## 📋 Table of Contents
 
@@ -16,12 +15,13 @@ A comprehensive ERC-3643 compliant token management platform built on the Watr T
 - [🔐 Security Considerations](#-security-considerations)
 - [🙏 Acknowledgments](#-acknowledgments)
 
-## ERC3643 FLOW Diagram
+## ERC-3643 Flow Diagram
+
 <img width="1532" height="810" alt="Screenshot from 2025-12-13 17-57-03" src="https://github.com/user-attachments/assets/86e82783-ee1c-4c4b-a288-336e54beffed" />
 
 ## 🎯 Overview
 
-ERC3643_PLAYGROUND is a decentralized application (DApp) that implements the ERC-3643 standard for compliant security tokens. It provides a complete framework for:
+ERC-3643-playground is a decentralized application (DApp) that implements the ERC-3643 standard for compliant security tokens. It provides a complete framework for:
 
 - **Identity Management**: On-chain identity contracts for users
 - **Claims System**: Verifiable claims from trusted issuers (KYC, AML, etc.)
@@ -87,7 +87,7 @@ The platform ensures that only verified entities with valid claims can hold and 
 
 ## 🏗 Architecture
 
-ERC3643_PLAYGROUND follows a modular architecture with clear separation of concerns:
+ERC-3643-playground follows a modular architecture with clear separation of concerns:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -106,8 +106,8 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
 │  │   Registry   │  │  Contracts   │  │   Topics     │ │
 │  └──────────────┘  └──────────────┘  └──────────────┘ │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐ │
-│  │   Trusted    │  │  Compliance  │  │  ERC3643    │ │
-│  │   Issuers    │  │              │  │   Token     │ │
+│  │   Trusted    │  │  Compliance  │  │  ERC-3643    │ │
+│  │   Issuers    │  │              │  │   Token      │ │
 │  └──────────────┘  └──────────────┘  └──────────────┘ │
 └─────────────────────────────────────────────────────────┘
                         │
@@ -160,7 +160,7 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
 
    ```bash
    git clone <repository-url>
-   cd ERC3643_PLAYGROUND
+   cd ERC-3643-playground
    ```
 
 2. **Install dependencies**
@@ -170,7 +170,7 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
    ```
 
 3. **Configure environment variables**
-   Create a `.env` file in the root directory (if needed):
+   Create a `.env` file in the root directory:
 
    ```env
    WATR_RPC=https://rpc.testnet.watr.org/ext/bc/2ZZiR6T2sJjebQguABb53rRpzme8zfK4R9zt5vMM8MX1oUm3g/rpc
@@ -184,10 +184,7 @@ ERC3643_PLAYGROUND follows a modular architecture with clear separation of conce
    VITE_ERC3643_CONTRACT_ADDRESS=YOUR_ERC3643_TOKEN_ADDRESS
    ```
 
-4. **Update contract addresses**
-   Edit `src/lib/config.ts` with your deployed contract addresses.
-
-5. **Start development server**
+4. **Start development server**
 
 ```bash
 npm run dev
@@ -331,21 +328,9 @@ To deploy the smart contracts on the Watr Testnet, follow these steps:
 
 5. **Verify the deployment**
    - Note down the deployed contract addresses from the console output.
-   - Verify the contracts on the Watr Testnet Explorer (if applicable).
+   - Verify the contracts on the Watr Testnet Explorer.
 
-6. **Update the configuration**
-   - Add the deployed contract addresses to `src/lib/config.ts`:
-     ```typescript
-     export const CONTRACT_ADDRESSES = {
-       ClaimTopicRegistry: '0x...',
-       TrustedIssuersRegistry: '0x...',
-       IdentityRegistry: '0x...',
-       Compliance: '0x...',
-       ERC3643Token: '0x...',
-     }
-     ```
-
-7. **Test the deployment**
+6. **Test the deployment**
    - Use the provided scripts or frontend to interact with the deployed contracts and ensure everything works as expected.
 
 By following these steps, you can successfully deploy the smart contracts to the Watr Testnet and integrate them into your ERC3643 playground.
@@ -355,11 +340,12 @@ By following these steps, you can successfully deploy the smart contracts to the
 ```bash
 npm run build
 ```
+
 The build output will be in the `dist/` directory.
 
 ### Environment-Specific Builds
 
-Update contract addresses in `src/lib/config.ts` for different environments (testnet, mainnet, etc.).
+Update contract addresses in `.env` for different environments (testnet, mainnet, etc.).
 
 ## 🔐 Security Considerations
 
@@ -378,4 +364,4 @@ Update contract addresses in `src/lib/config.ts` for different environments (tes
 
 **Built with ❤️ for compliant tokenization on Watr Testnet**
 
-# ERC3643_Playground
+# ERC-3643-playground
